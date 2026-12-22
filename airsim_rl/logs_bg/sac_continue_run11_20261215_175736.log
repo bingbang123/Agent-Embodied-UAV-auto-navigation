@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/data3/sunwencheng/UAV-auto-navigation-based-on-RL/airsim_rl/results/continuations/run11/continue_training.py", line 137, in <module>
+    raise SystemExit(train(int(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])))
+  File "/data3/sunwencheng/UAV-auto-navigation-based-on-RL/airsim_rl/results/continuations/run11/continue_training.py", line 22, in train
+    from SAC import Actor, CNNAttention, Flatten, Qfunc, SACActorCritic, new_run_directory, sac
+ModuleNotFoundError: No module named 'SAC'
+[failed] Trainer exited with status 1 before creating a run

@@ -1,0 +1,22 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+NordicHarbour round=1 GPU=4 pid=2457785 retry=0BrushifyUrban round=1 GPU=5 pid=2457787 retry=0
+
+Carla_Town01 round=1 GPU=1 pid=2457788 retry=0
+Japanese_Street round=1 GPU=0 pid=2457789 retry=0
+Carla_Town01 round=1 GPU=1 pid=2460113 retry=1
+Carla_Town01 round=1 GPU=1 pid=2461175 retry=2
+Carla_Town01 round=1 GPU=1 pid=2462671 retry=3
+BattlefieldKitDesert round=1 GPU=0 pid=3048293 retry=0
+BrushifyCountryRoads round=1 GPU=1 pid=3078641 retry=0
+BrushifyForestPack round=1 GPU=4 pid=3152075 retry=0
+Carla_Town02 round=1 GPU=5 pid=3349424 retry=0
+Carla_Town03 round=1 GPU=0 pid=3729035 retry=0
+Carla_Town04 round=1 GPU=1 pid=3830617 retry=0
+Carla_Town05 round=1 GPU=4 pid=3846390 retry=0
+Carla_Town06 round=1 GPU=5 pid=4043665 retry=0
+Carla_Town07 round=1 GPU=0 pid=51391 retry=0
+Carla_Town10HD round=1 GPU=1 pid=175703 retry=0
+Carla_Town15 round=1 GPU=4 pid=192810 retry=0
