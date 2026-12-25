@@ -75,7 +75,8 @@ def capture(airgym, modalities, max_skew_ms, previous_lidar_stamp=None):
             continue
         if name == "depth":
             depth = np.asarray(image.image_data_float, dtype=np.float32)
-            if depth.size == image.height * image.width and np.any(np.isfinite(depth) & (depth > 0)):
+            if (depth.size == image.height * image.width and np.any(np.isfinite(depth) & (depth > 0))
+                    and not np.all(depth == 1.0)):
                 arrays[name] = depth.reshape(image.height, image.width)
         else:
             code = cv2.IMREAD_COLOR if name == "rgb" else cv2.IMREAD_GRAYSCALE

@@ -10,7 +10,7 @@ import numpy as np
 import torch
 
 from ._rl_imports import add_rl_import_path
-from .model import STOP
+from .model import NO_PREVIOUS_ACTION, STOP
 from .sensors import configure_sensors
 from .tasks import write_json
 
@@ -32,20 +32,38 @@ def load_teacher(path, device):
 
     # Legacy SAC.py checkpoints pickle the complete model under __main__.
     pickle_module = SimpleNamespace(__name__="sac_pickle", Unpickler=SACUnpickler, load=pickle.load)
-    return torch.load(path, map_location="cpu", pickle_module=pickle_module,
-                      weights_only=False)["model"].to(device).eval()
+    checkpoint = torch.load(path, map_location="cpu", pickle_module=pickle_module, weights_only=False)
+    if checkpoint.get("format") == "velocity_sac_v1":
+        actor = SAC.Actor((settings.obs_stack_frames, settings.obs_depth_size, settings.obs_depth_size),
+                          3, 512, torch.nn.ReLU, act_limit=1.0, sattn=True)
+        actor.load_state_dict(checkpoint["actor"])
+        actor.velocity_scene = checkpoint["scene"]
+        return actor.to(device).eval()
+    return checkpoint["model"].to(device).eval()
+
+
+def teacher_env(env, teacher, max_steps):
+    if hasattr(teacher, "velocity_scene"):
+        from velocity_nav import VelocityEnv
+        return VelocityEnv(env, max_steps)
+    return env
 
 
 def teacher_action(teacher, observation, device):
     tensors = [torch.as_tensor(arr, device=device, dtype=torch.float32).unsqueeze(0)
                for arr in observation]
+    if hasattr(teacher, "velocity_scene"):
+        from velocity_nav import command
+        with torch.inference_mode():
+            residual, _ = teacher(tensors, deterministic=True, with_logprob=False)
+        return command(observation, residual[0].cpu().numpy()).tolist()
     action = int(np.asarray(teacher.act(tensors, deterministic=True)).item())
     if action not in ACTION_NAMES:
         raise ValueError(f"SAC 输出了无效离散动作: {action}")
     return action
 
 
-def initialize_run(args, selected, mode):
+def initialize_run(args, selected, mode, teacher=None):
     args.out.mkdir(parents=True, exist_ok=False)
     write_json(args.out / "tasks.json",
                [{**task, "resolved_start": route["start"], "resolved_goal": route["goal"],
@@ -57,6 +75,11 @@ def initialize_run(args, selected, mode):
     config["action_names"] = {**ACTION_NAMES, STOP: "stop"}
     config["action_duration_s"] = settings.action_duration
     config["brake_duration_s"] = settings.act_brake_duration
+    if hasattr(teacher, "velocity_scene"):
+        from velocity_nav import COMMANDS, PERIOD
+        config.update(dataset_version=2, teacher_scene=teacher.velocity_scene,
+                      action_names=list(COMMANDS), action_duration_s=PERIOD, brake_duration_s=0,
+                      stop_token=STOP, initial_token=NO_PREVIOUS_ACTION)
     write_json(args.out / "config.json", config)
 
 

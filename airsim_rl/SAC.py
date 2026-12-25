@@ -36,10 +36,10 @@ class ReplayBuffer:
     A simple FIFO experience replay buffer for SAC agents.
     """
 
-    def __init__(self, obs_dim, act_dim, size):
-        self.obs_buf = np.zeros(combined_shape(size, obs_dim), dtype=np.float32)
+    def __init__(self, obs_dim, act_dim, size, image_dtype=np.float32):
+        self.obs_buf = np.zeros(combined_shape(size, obs_dim), dtype=image_dtype)
         self.inform_buf = np.zeros(combined_shape(size, INCORPORATE), dtype=np.float32)
-        self.obs2_buf = np.zeros(combined_shape(size, obs_dim), dtype=np.float32)
+        self.obs2_buf = np.zeros(combined_shape(size, obs_dim), dtype=image_dtype)
         self.inform2_buf = np.zeros(combined_shape(size, INCORPORATE), dtype=np.float32)
         self.act_buf = np.zeros(combined_shape(size, act_dim), dtype=np.float32)
         self.rew_buf = np.zeros(size, dtype=np.float32)
@@ -507,7 +507,7 @@ def sac(device, seed=1, total_steps=int(510000), replay_size=int(150000), gamma=
         loss_q2 = ((q2 - backup) ** 2).mean()
         loss_q = loss_q1+loss_q2
 
-        return loss_q, dist.entropy().mean()
+        return loss_q, dist.entropy().mean() if discrete else -logp_a2.mean()
 
     # Set up function for computing SAC pi loss
     def compute_loss_pi(data):

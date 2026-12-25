@@ -20,3 +20,25 @@ Carla_Town06 round=1 GPU=5 pid=4043665 retry=0
 Carla_Town07 round=1 GPU=0 pid=51391 retry=0
 Carla_Town10HD round=1 GPU=1 pid=175703 retry=0
 Carla_Town15 round=1 GPU=4 pid=192810 retry=0
+London_Street round=1 GPU=5 pid=449886 retry=0
+ModernCityMap round=1 GPU=0 pid=1108975 retry=0
+ModularPark round=1 GPU=4 pid=1204054 retry=0
+NYCEnvironmentMegapa round=1 GPU=1 pid=1295926 retry=0
+NewYorkCity round=1 GPU=5 pid=1852381 retry=0
+TropicalIsland round=1 GPU=0 pid=1860696 retry=0
+WesterTown round=1 GPU=4 pid=1955932 retry=0
+Carla_Town01 round=2 GPU=1 pid=3310269 retry=0
+Japanese_Street round=2 GPU=0 pid=3310271 retry=0BrushifyUrban round=2 GPU=5 pid=3310268 retry=0
+
+NordicHarbour round=2 GPU=4 pid=3310270 retry=0
+BattlefieldKitDesert round=2 GPU=0 pid=3923209 retry=0
+BrushifyCountryRoads round=2 GPU=1 pid=3925015 retry=0
+BrushifyForestPack round=2 GPU=4 pid=4015762 retry=0
+Carla_Town02 round=2 GPU=5 pid=172922 retry=0
+Carla_Town03 round=2 GPU=0 pid=385588 retry=0
+Carla_Town04 round=2 GPU=1 pid=474246 retry=0
+Carla_Town05 round=2 GPU=4 pid=485816 retry=0
+Carla_Town06 round=2 GPU=5 pid=1106020 retry=0
+Carla_Town07 round=2 GPU=0 pid=1134466 retry=0
+Carla_Town10HD round=2 GPU=4 pid=1245484 retry=0
+Carla_Town15 round=2 GPU=1 pid=1247468 retry=0

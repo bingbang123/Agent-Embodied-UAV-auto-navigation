@@ -180,5 +180,5 @@ class AeroVLAScene(object):
                 "altitude=[%.1f, %.1f] bound_xy=%.0f"
                 % (self.name, self.split, len(self.routes), self.stage,
                    len(self.active_routes()), self.port, self.vehicle,
-                   self.camera, self.arrive_radius, self.max_steps,
+                   self.nav_camera, self.arrive_radius, self.max_steps,
                    self.min_altitude, self.max_altitude, self.bound_xy))

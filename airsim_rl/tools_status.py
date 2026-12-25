@@ -7,6 +7,7 @@
 
 import datetime
 import glob
+import json
 import os
 import re
 import sys
@@ -60,7 +61,51 @@ def read_series(run, name):
     return rows
 
 
+def velocity_status(root):
+    def load(path):
+        with open(path, encoding="utf-8") as file:
+            return json.load(file)
+
+    with open(os.path.join(root, "supervisor.pid")) as file:
+        pid = file.read().strip()
+    elapsed = pid_state(pid)
+    print(f"连续控制 SAC  调度 PID {pid}  " +
+          (f"运行 {human(elapsed)}" if elapsed is not None else "已停止"))
+    total = passed = 0
+    names = load(os.path.join(root, "maps.json"))
+    print("地图                     状态          GPU   轮次    累计步数    课程   更新次数   最佳验证")
+    for name in names:
+        folder = os.path.join(root, name)
+        status = load(os.path.join(folder, "status.json"))
+        state = status["state"]
+        number = status.get("round", 0)
+        gpu = "-"
+        worker_path = os.path.join(folder, "worker.json")
+        if os.path.exists(worker_path):
+            worker = load(worker_path)
+            if pid_state(worker["pid"]) is not None:
+                gpu = worker["gpu"]
+                if worker["round"] > number:
+                    number = worker["round"]
+                    state = "starting"
+        best_path = os.path.join(folder, "best.json")
+        score = "-"
+        if os.path.exists(best_path):
+            best = load(best_path)
+            score = f"{best['outcomes'].get('success', 0)}/{best['attempts']}"
+        steps = status.get("steps", 0)
+        stage = ("18m", "40m", "75m", "80%", "100%")[status["stage"]] if "stage" in status else "-"
+        updates = status.get("loss", {}).get("updates", 0 if state == "training" else "-")
+        total += steps
+        passed += state == "passed"
+        print(f"{name:23} {state:12} {gpu:>3} {number:>6} {steps:>10} {stage:>7} {updates:>10}   {score}")
+    print(f"累计 {total:,} 步（按完整回合），达标 {passed}/{len(names)}")
+
+
 def main():
+    experts = os.path.join(ROOT, "results", "velocity_experts")
+    if len(sys.argv) == 1 and os.path.isfile(os.path.join(experts, "maps.json")):
+        return velocity_status(experts)
     print("=" * 58)
 
     # ---------- 进程 ----------

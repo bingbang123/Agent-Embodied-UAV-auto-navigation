@@ -11,7 +11,7 @@ from vla_nav.model import FlightPolicy, NO_PREVIOUS_ACTION, STOP, prepare_observ
 from vla_nav.sensors import capture
 from vla_nav.simulation import (
     append_rollout, create_simulator, initialize_run, iter_episodes, load_teacher,
-    start_episode, teacher_action,
+    start_episode, teacher_action, teacher_env,
 )
 from vla_nav.tasks import load_tasks, resolve_tasks, route_key, write_json
 
@@ -84,12 +84,12 @@ def evaluate(args):
         mode = "goal_position"
         training_maps = None
         instructions = {r[0]["id"]: None for r in selected}
-    initialize_run(args, selected, "evaluate")
+    initialize_run(args, selected, "evaluate", teacher)
     metrics = []
     with create_simulator(args, selected) as simulator:
         for task, scene, route, yaw, repeat in iter_episodes(selected, args.repeats):
             simulator.activate(scene)
-            env = simulator.env
+            env = teacher_env(simulator.env, teacher, args.max_steps)
             obs, position, dist, outcome = start_episode(env, route, yaw, args.reset_tolerance)
             previous, lidar_stamp = NO_PREVIOUS_ACTION, None
             length, best_dist, steps, latencies = 0.0, dist, 0, []
@@ -113,7 +113,10 @@ def evaluate(args):
                     best_dist = min(best_dist, dist)
                     outcome = "success" if dist <= scene.arrive_radius else "wrong_stop"
                     break
-                obs, _, done, info = env.step(action, terminate_on_arrival=student is None)
+                if student is None:
+                    obs, _, done, info = env.step(action)
+                else:
+                    obs, _, done, info = env.step(action, terminate_on_arrival=False)
                 steps += 1
                 previous = action
                 dist = info["dist"]

@@ -1,0 +1,96 @@
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+Start London_Street round=1 gpu=1 pid=1659452 retry=0
+Start BrushifyUrban round=1 gpu=0 pid=1659453 retry=0
+Start Carla_Town01 round=1 gpu=4 pid=1659454 retry=0
+Start NordicHarbour round=1 gpu=5 pid=1659455 retry=0
+Exit NordicHarbour round=1 code=-9
+Start NordicHarbour round=1 gpu=5 pid=1667529 retry=1
+Exit London_Street round=1 code=1
+Start London_Street round=1 gpu=1 pid=1730280 retry=1
+Exit BrushifyUrban round=1 code=0
+Start Japanese_Street round=1 gpu=0 pid=1811633 retry=0
+Exit Carla_Town01 round=1 code=0
+Start BattlefieldKitDesert round=1 gpu=4 pid=1853423 retry=0
+Exit BattlefieldKitDesert round=1 code=1
+Start BattlefieldKitDesert round=1 gpu=4 pid=1915784 retry=1
+Exit London_Street round=1 code=1
+Start London_Street round=1 gpu=1 pid=1955615 retry=2
+Exit BattlefieldKitDesert round=1 code=1
+Start BattlefieldKitDesert round=1 gpu=4 pid=1978583 retry=2
+Exit NordicHarbour round=1 code=0
+Start BrushifyCountryRoads round=1 gpu=5 pid=2041954 retry=0
+Exit BrushifyCountryRoads round=1 code=1
+Start BrushifyCountryRoads round=1 gpu=5 pid=2155445 retry=1
+Exit BattlefieldKitDesert round=1 code=1
+Start BattlefieldKitDesert round=1 gpu=4 pid=2157642 retry=3
+Exit London_Street round=1 code=0
+Start BrushifyForestPack round=1 gpu=1 pid=2160115 retry=0
+Exit BrushifyForestPack round=1 code=1
+Start BrushifyForestPack round=1 gpu=1 pid=2170952 retry=1
+Exit BattlefieldKitDesert round=1 code=1
+Start Carla_Town02 round=1 gpu=4 pid=2366137 retry=0
+Exit Carla_Town02 round=1 code=1
+Start Carla_Town02 round=1 gpu=4 pid=2372111 retry=1
+Exit Carla_Town02 round=1 code=1
+Start Carla_Town02 round=1 gpu=4 pid=2374062 retry=2
+Exit BrushifyCountryRoads round=1 code=1
+Start BrushifyCountryRoads round=1 gpu=5 pid=2384815 retry=2
+Exit BrushifyForestPack round=1 code=1
+Start BrushifyForestPack round=1 gpu=1 pid=2389107 retry=2
+Exit BrushifyCountryRoads round=1 code=1
+Start BrushifyCountryRoads round=1 gpu=5 pid=2407050 retry=3
+Exit Carla_Town02 round=1 code=1
+Start Carla_Town02 round=1 gpu=4 pid=2410990 retry=3
+Exit Japanese_Street round=1 code=0
+Start Carla_Town03 round=1 gpu=0 pid=2416769 retry=0
+Exit BrushifyCountryRoads round=1 code=1
+Start Carla_Town04 round=1 gpu=5 pid=2422894 retry=0
+Exit BrushifyForestPack round=1 code=1
+Start BrushifyForestPack round=1 gpu=1 pid=2439781 retry=3
+Exit BrushifyForestPack round=1 code=1
+Start Carla_Town05 round=1 gpu=1 pid=2484865 retry=0
+Exit Carla_Town02 round=1 code=1
+Start Carla_Town06 round=1 gpu=4 pid=2581196 retry=0
+Exit Carla_Town04 round=1 code=0
+Start Carla_Town07 round=1 gpu=5 pid=2706260 retry=0
+Exit Carla_Town03 round=1 code=0
+Start Carla_Town10HD round=1 gpu=0 pid=2707304 retry=0
+Exit Carla_Town05 round=1 code=0
+Start Carla_Town15 round=1 gpu=1 pid=2758412 retry=0
+Exit Carla_Town15 round=1 code=1
+Start Carla_Town15 round=1 gpu=1 pid=2767552 retry=1
+Exit Carla_Town10HD round=1 code=1
+Start Carla_Town10HD round=1 gpu=0 pid=2779177 retry=1
+Exit Carla_Town06 round=1 code=0
+Start ModernCityMap round=1 gpu=4 pid=2853260 retry=0
+Exit ModernCityMap round=1 code=1
+Start ModernCityMap round=1 gpu=4 pid=2943088 retry=1
+Exit Carla_Town07 round=1 code=0
+Start ModularPark round=1 gpu=5 pid=2986155 retry=0
+Exit Carla_Town10HD round=1 code=0
+Start NYCEnvironmentMegapa round=1 gpu=0 pid=3000803 retry=0
+Exit Carla_Town15 round=1 code=1
+Start Carla_Town15 round=1 gpu=1 pid=3026620 retry=2
+Exit Carla_Town15 round=1 code=0
+Start NewYorkCity round=1 gpu=1 pid=3039509 retry=0
+Exit NYCEnvironmentMegapa round=1 code=1
+Start NYCEnvironmentMegapa round=1 gpu=0 pid=3130956 retry=1
+Exit ModernCityMap round=1 code=0
+Start TropicalIsland round=1 gpu=4 pid=3132292 retry=0
+Exit NewYorkCity round=1 code=1
+Start NewYorkCity round=1 gpu=1 pid=3133170 retry=1
+Exit ModularPark round=1 code=0
+Start WesterTown round=1 gpu=5 pid=3476730 retry=0
+Exit NYCEnvironmentMegapa round=1 code=0
+Start BrushifyUrban round=2 gpu=0 pid=3541114 retry=0
+Exit NewYorkCity round=1 code=0
+Start Carla_Town01 round=2 gpu=1 pid=3551779 retry=0
+Exit WesterTown round=1 code=1
+Start WesterTown round=1 gpu=5 pid=3613999 retry=1
+Exit TropicalIsland round=1 code=0
+Start NordicHarbour round=2 gpu=4 pid=3638176 retry=0
+Exit WesterTown round=1 code=1
+Start WesterTown round=1 gpu=5 pid=3664452 retry=2

@@ -11,7 +11,7 @@ from vla_nav.model import NO_PREVIOUS_ACTION, STOP
 from vla_nav.sensors import MODALITIES, capture
 from vla_nav.simulation import (
     append_rollout, create_simulator, initialize_run, iter_episodes, load_teacher,
-    start_episode, teacher_action,
+    start_episode, teacher_action, teacher_env,
 )
 from vla_nav.tasks import load_tasks, resolve_tasks, write_json
 
@@ -22,12 +22,12 @@ def collect(args):
         raise ValueError("没有符合所选划分的采集任务")
     device = torch.device(args.device)
     teacher = load_teacher(args.teacher, device)
-    initialize_run(args, selected, "collect")
+    initialize_run(args, selected, "collect", teacher)
     (args.out / "episodes").mkdir()
     with create_simulator(args, selected) as simulator:
         for task, scene, route, yaw, repeat in iter_episodes(selected, args.repeats):
             simulator.activate(scene)
-            env = simulator.env
+            env = teacher_env(simulator.env, teacher, args.max_steps)
             episode_id = f"{task['id']}__{repeat:03d}"
             obs, position, dist, outcome = start_episode(env, route, yaw, args.reset_tolerance)
             previous, lidar_stamp = NO_PREVIOUS_ACTION, None

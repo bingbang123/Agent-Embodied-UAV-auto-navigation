@@ -17,6 +17,9 @@ class FlightDataset(Dataset):
         self.maps = set()
         self.modalities, self.size = modalities, size
         for root in roots:
+            config = Path(root) / "config.json"
+            if config.exists() and read_json(config).get("dataset_version") == 2:
+                raise ValueError(f"{root} 使用连续速度标签，当前 VLA 分类头只支持离散动作")
             for path in sorted(Path(root).glob("episodes/*/episode.json")):
                 ep = read_json(path)
                 if ep["task"]["split"] != split or ep.get("outcome") in ("invalid_reset", "invalid_start"):
